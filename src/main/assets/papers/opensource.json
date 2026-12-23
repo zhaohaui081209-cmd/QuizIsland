@@ -1,0 +1,407 @@
+{
+ "id": "os-paper-1",
+ "title": "开源题库精选 · 中职三科",
+ "source": "开源题库 ExamKit（MIT 协议）",
+ "questions": [
+  {
+   "uid": "os1-q1",
+   "num": 1,
+   "category": "数学",
+   "part": "一、开源题库精选",
+   "type": "subject",
+   "stem": "函数 y = 2x + 1 的斜率是______。",
+   "answer": null,
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "analysis": "一次函数 y = kx + b 中，k 是斜率，这里 k = 2。"
+  },
+  {
+   "uid": "os1-q2",
+   "num": 2,
+   "category": "数学",
+   "part": "一、开源题库精选",
+   "type": "subject",
+   "stem": "log₂8 = ______。",
+   "answer": null,
+   "options": [],
+   "answers": [
+    "3"
+   ],
+   "analysis": "2³ = 8，所以 log₂8 = 3。"
+  },
+  {
+   "uid": "os1-q3",
+   "num": 3,
+   "category": "数学",
+   "part": "一、开源题库精选",
+   "type": "subject",
+   "stem": "集合 A = {1, 2, 3}，B = {2, 3, 4}，则 A ∩ B = ______。",
+   "answer": null,
+   "options": [],
+   "answers": [
+    "{2, 3}"
+   ],
+   "analysis": "交集是两个集合共有的元素。"
+  },
+  {
+   "uid": "os1-q4",
+   "num": 4,
+   "category": "数学",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "下列函数中，在定义域内单调递增的是：",
+   "answer": "D",
+   "options": [
+    {
+     "k": "A",
+     "t": "y = -x"
+    },
+    {
+     "k": "B",
+     "t": "y = 1/x"
+    },
+    {
+     "k": "C",
+     "t": "y = x²"
+    },
+    {
+     "k": "D",
+     "t": "y = eˣ"
+    }
+   ],
+   "analysis": "指数函数 y = eˣ 在定义域内单调递增。"
+  },
+  {
+   "uid": "os1-q5",
+   "num": 5,
+   "category": "数学",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "不等式 |x - 3| ≤ 2 的解集是：",
+   "answer": "C",
+   "options": [
+    {
+     "k": "A",
+     "t": "x ≤ 5"
+    },
+    {
+     "k": "B",
+     "t": "x ≥ 1"
+    },
+    {
+     "k": "C",
+     "t": "1 ≤ x ≤ 5"
+    },
+    {
+     "k": "D",
+     "t": "x ≤ 1 或 x ≥ 5"
+    }
+   ],
+   "analysis": "|x - 3| ≤ 2 等价于 -2 ≤ x - 3 ≤ 2，即 1 ≤ x ≤ 5。"
+  },
+  {
+   "uid": "os1-q6",
+   "num": 6,
+   "category": "数学",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "零指数幂 a⁰ = 1 对任何实数 a 都成立。（判断）",
+   "answer": "B",
+   "options": [
+    {
+     "k": "A",
+     "t": "正确"
+    },
+    {
+     "k": "B",
+     "t": "错误"
+    }
+   ],
+   "analysis": "当 a = 0 时，0⁰ 无意义。"
+  },
+  {
+   "uid": "os1-q7",
+   "num": 7,
+   "category": "数学",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "对数函数的定义域是 (0, +∞)。（判断）",
+   "answer": "A",
+   "options": [
+    {
+     "k": "A",
+     "t": "正确"
+    },
+    {
+     "k": "B",
+     "t": "错误"
+    }
+   ],
+   "analysis": "对数函数 logₐx 的真数必须大于0。"
+  },
+  {
+   "uid": "os1-q8",
+   "num": 8,
+   "category": "语文",
+   "part": "一、开源题库精选",
+   "type": "subject",
+   "stem": "书信的格式包括称呼、正文、______、署名和日期。",
+   "answer": null,
+   "options": [],
+   "answers": [
+    "祝颂语"
+   ],
+   "analysis": "书信的标准格式包括称呼、正文、祝颂语、署名和日期。"
+  },
+  {
+   "uid": "os1-q9",
+   "num": 9,
+   "category": "语文",
+   "part": "一、开源题库精选",
+   "type": "subject",
+   "stem": "请假条属于______类应用文。",
+   "answer": null,
+   "options": [],
+   "answers": [
+    "条据"
+   ],
+   "analysis": "请假条是条据类应用文的一种。"
+  },
+  {
+   "uid": "os1-q10",
+   "num": 10,
+   "category": "语文",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "下列哪项不属于通知的基本要素？",
+   "answer": "B",
+   "options": [
+    {
+     "k": "A",
+     "t": "标题"
+    },
+    {
+     "k": "B",
+     "t": "称呼"
+    },
+    {
+     "k": "C",
+     "t": "正文"
+    },
+    {
+     "k": "D",
+     "t": "落款"
+    }
+   ],
+   "analysis": "通知不需要称呼，只需要标题、正文和落款。"
+  },
+  {
+   "uid": "os1-q11",
+   "num": 11,
+   "category": "语文",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "求职信的正文应该包括：",
+   "answer": "D",
+   "options": [
+    {
+     "k": "A",
+     "t": "问候语"
+    },
+    {
+     "k": "B",
+     "t": "求职意向和个人优势"
+    },
+    {
+     "k": "C",
+     "t": "祝福语"
+    },
+    {
+     "k": "D",
+     "t": "以上都是"
+    }
+   ],
+   "analysis": "求职信正文应包括问候语、求职意向、个人优势、感谢语等。"
+  },
+  {
+   "uid": "os1-q12",
+   "num": 12,
+   "category": "语文",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "应用文的语言风格可以随意使用网络用语。（判断）",
+   "answer": "B",
+   "options": [
+    {
+     "k": "A",
+     "t": "正确"
+    },
+    {
+     "k": "B",
+     "t": "错误"
+    }
+   ],
+   "analysis": "应用文要求语言规范、简洁、准确，不宜使用网络用语。"
+  },
+  {
+   "uid": "os1-q13",
+   "num": 13,
+   "category": "语文",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "合同必须采用书面形式。（判断）",
+   "answer": "A",
+   "options": [
+    {
+     "k": "A",
+     "t": "正确"
+    },
+    {
+     "k": "B",
+     "t": "错误"
+    }
+   ],
+   "analysis": "合同应当采用书面形式，以保障双方权益。"
+  },
+  {
+   "uid": "os1-q14",
+   "num": 14,
+   "category": "计算机",
+   "part": "一、开源题库精选",
+   "type": "subject",
+   "stem": "计算机的基本组成包括输入设备、输出设备、存储器和______。",
+   "answer": null,
+   "options": [],
+   "answers": [
+    "中央处理器"
+   ],
+   "analysis": "计算机五大部件：输入设备、输出设备、存储器、运算器和控制器，后两者统称为中央处理器。"
+  },
+  {
+   "uid": "os1-q15",
+   "num": 15,
+   "category": "计算机",
+   "part": "一、开源题库精选",
+   "type": "subject",
+   "stem": "1GB = ______ MB。",
+   "answer": null,
+   "options": [],
+   "answers": [
+    "1024"
+   ],
+   "analysis": "1GB = 1024MB，采用二进制换算。"
+  },
+  {
+   "uid": "os1-q16",
+   "num": 16,
+   "category": "计算机",
+   "part": "一、开源题库精选",
+   "type": "subject",
+   "stem": "Word 文档的默认扩展名是______。",
+   "answer": null,
+   "options": [],
+   "answers": [
+    ".docx"
+   ],
+   "analysis": "Word 2007及以后版本的默认扩展名是.docx。"
+  },
+  {
+   "uid": "os1-q17",
+   "num": 17,
+   "category": "计算机",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "下列属于输入设备的是：",
+   "answer": "C",
+   "options": [
+    {
+     "k": "A",
+     "t": "显示器"
+    },
+    {
+     "k": "B",
+     "t": "打印机"
+    },
+    {
+     "k": "C",
+     "t": "键盘"
+    },
+    {
+     "k": "D",
+     "t": "音箱"
+    }
+   ],
+   "analysis": "键盘是输入设备，其他都是输出设备。"
+  },
+  {
+   "uid": "os1-q18",
+   "num": 18,
+   "category": "计算机",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "在Excel中，求和函数是：",
+   "answer": "B",
+   "options": [
+    {
+     "k": "A",
+     "t": "AVERAGE"
+    },
+    {
+     "k": "B",
+     "t": "SUM"
+    },
+    {
+     "k": "C",
+     "t": "MAX"
+    },
+    {
+     "k": "D",
+     "t": "MIN"
+    }
+   ],
+   "analysis": "SUM函数用于求和，AVERAGE求平均值，MAX求最大值，MIN求最小值。"
+  },
+  {
+   "uid": "os1-q19",
+   "num": 19,
+   "category": "计算机",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "计算机病毒只感染可执行文件。（判断）",
+   "answer": "B",
+   "options": [
+    {
+     "k": "A",
+     "t": "正确"
+    },
+    {
+     "k": "B",
+     "t": "错误"
+    }
+   ],
+   "analysis": "计算机病毒可以感染各种类型的文件，包括文档、图片等。"
+  },
+  {
+   "uid": "os1-q20",
+   "num": 20,
+   "category": "计算机",
+   "part": "一、开源题库精选",
+   "type": "single",
+   "stem": "操作系统是计算机系统软件的核心。（判断）",
+   "answer": "A",
+   "options": [
+    {
+     "k": "A",
+     "t": "正确"
+    },
+    {
+     "k": "B",
+     "t": "错误"
+    }
+   ],
+   "analysis": "操作系统管理计算机硬件和软件资源，是系统软件的核心。"
+  }
+ ]
+}

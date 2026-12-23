@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- 底：深蓝圆角方块 -->
+    <path android:pathData="M128,16 L384,16 A112,112 0,0 1,496,128 L496,384 A112,112 0,0 1,384,496 L128,496 A112,112 0,0 1,16,384 L16,128 A112,112 0,0 1,128,16 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="0" android:startY="0" android:endX="512" android:endY="512" android:type="linear">
+                <item android:offset="0" android:color="#FF1A1D3D" />
+                <item android:offset="1" android:color="#FF0B0C1F" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Z 主体：白到淡紫 -->
+    <path android:pathData="M152,148 L360,148 L360,194 L218,318 L360,318 L360,364 L152,364 L152,318 L294,194 L152,194 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="256" android:startY="148" android:endX="256" android:endY="364" android:type="linear">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="1" android:color="#FFC9CEFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- 终端光标 -->
+    <path android:pathData="M307,336 L353,336 A7,7 0,0 1,360,343 L360,357 A7,7 0,0 1,353,364 L307,364 A7,7 0,0 1,300,357 L300,343 A7,7 0,0 1,307,336 Z"
+        android:fillColor="#FF4ADE80" />
+</vector>

@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    viewportWidth="108" viewportHeight="108">
+    <!-- 轨道底环（暗）：双圆 evenOdd 填充成环 -->
+    <path android:pathData="M54,16.5 a37.5,37.5 0 1 0 0.01,0 Z M54,21.3 a32.7,32.7 0 1 1 -0.01,0 Z"
+        android:fillColor="#1FFFFFFF" android:fillType="evenOdd"/>
+    <!-- 主进度环：橙→红渐变填充，缺口右下 -->
+    <path android:pathData="M54,16.5 A37.5,37.5 0 1 0 86,34.5 L81.9,37.0 A32.7,32.7 0 1 1 54,21.3 Z"
+        android:fillType="evenOdd">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="16.5" android:startY="16.5"
+                android:endX="91" android:endY="91" android:type="linear">
+                <item android:offset="0" android:color="#FFF7B750"/>
+                <item android:offset="1" android:color="#FFF43F5E"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- 铅笔笔尖补缺：杆（白）+ 笔尖（橙）+ 芯（深） -->
+    <group android:scaleX="0.34" android:scaleY="0.34"
+        android:translateX="86.5" android:translateY="86.5">
+        <path android:pathData="M-7.5,-70 a7.5,7.5 0 0 1 15,0 l0,46 a7.5,7.5 0 0 1 -15,0 Z"
+            android:fillColor="#FFE9EDF2"/>
+        <path android:pathData="M-7.5,-24 L7.5,-24 L0,-9 Z" android:fillColor="#FFF7B750"/>
+        <path android:pathData="M-3.2,-14 L3.2,-14 L0,-9 Z" android:fillColor="#FF333A47"/>
+    </group>
+</vector>
