@@ -1,23 +1,29 @@
 # 刷题岛 QuizIsland
 
-单招备考刷题 App：Kotlin + Jetpack Compose 原生实现，离线优先，自带本地登录与云同步。
+[中文](#架构亮点) | **English**
 
-## 架构亮点
+Offline-first exam-prep quiz app for China's vocational college entrance exam (单招), built natively with **Kotlin + Jetpack Compose**.
 
-- **零位图图形管线**：题库配图全部为几何代码 SVG（语义生成 + 描摹 + 手写三源合并），8 卷分片总计 <1MB，App 端原生点对点渲染（按 SVG 固有尺寸 + 屏幕密度换算，上限 280dp），下载配图步骤彻底消失
-- **私有图存储格式**：`QII1` 魔数 + XOR 混淆落盘，图库类 App 无法识别用户私有题图
-- **三线下载 + 断点续传**：题库包 / 配图分片均支持 Range 续传、206/200 分支处理、逐片 sha256 校验、清单驱动（`pack.parts.json`），服务端忽略 Range 时自动重下防止包损坏
-- **题库包版本治理**：包 version 门控 + 内容指纹（uid|题干|答案|解析 sha256）双判重；升级导入自动清理已下架卷及其孤儿数据（错题/收藏/严格度覆盖连带清理）
-- **自有账号体系**：本地 authsvc（Flask + SQLite）+ 邮箱验证码注册，云同步按条目 LWW 合并（updatedAt 新者胜），token Mutex 单飞刷新防误登出
-- **公式渲染**：JLatexMath 引擎 + 多定界符识别（`$...$`、`\(...\)`、`\[...\]`）
-- **局域网协作**：设备间题库互传（配对签发 session token 鉴权）
-- **更新分发**：OTA manifest + 分片 APK + Chromium 通道（运营商 TLS 指纹拦截环境下的下载可靠性方案）
+## Highlights
 
-## 构建
+- **Zero-bitmap figure pipeline** — every question figure is a geometric SVG (merged from semantic-generation, tracing and hand-drawn sources), shipped in 8 shards totaling **<1MB**. Figures render natively at intrinsic size mapped to screen density (280dp cap) — the "download figures" step is gone entirely.
+- **Proprietary figure storage** — custom `QII1` magic + XOR obfuscation on disk, so gallery apps can't read private question figures.
+- **Three-line downloads with resumable shards** — pack/figure shards support Range resume, strict 206/200 branch handling, per-shard sha256 verification driven by a `pack.parts.json` manifest, and automatic re-download when a server ignores Range (prevents corrupted archives).
+- **Pack version governance** — version gating + content fingerprinting (sha256 over uid/stem/options/answer/analysis); upgrade imports auto-purge delisted papers and their orphan records (wrong-book entries, favorites, strictness overrides), while user-imported papers are never touched.
+- **Own account system** — local auth service (Flask + SQLite) with email-code signup; cloud sync merges per-entry by LWW (`updatedAt` wins), with mutex-guarded single-flight token refresh to prevent spurious logouts.
+- **Formula rendering** — JLatexMath engine with multi-delimiter recognition (`$...$`, `\(...\)`, `\[...\]`).
+- **LAN peer sync** — device-to-device bank transfer, authenticated via pairing-issued session tokens.
+- **Update delivery** — OTA manifest + sharded APK downloads over a Chromium channel (reliability under carrier TLS-fingerprint throttling).
+
+## Build
 
 - JDK 17 / Gradle 8.7 / Android SDK
 - `./gradlew :app:assembleDebug`
 
-## 仓库范围说明
+## Scope of this repository
 
-本仓库仅包含 App 客户端源码。题库数据、后端服务（authsvc）、分发与图池构建管线为私有资产，不在开源范围内。
+This repo contains the Android client source only. The question bank data, backend services (authsvc), and the figure/pack build pipelines are private assets and intentionally excluded.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) and [CHANGELOG.md](CHANGELOG.md).
