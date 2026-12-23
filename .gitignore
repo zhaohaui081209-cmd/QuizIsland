@@ -1,0 +1,14 @@
+*.apk
+*.jks
+*.keystore
+local.properties
+app/build/
+build/
+.gradle/
+*.json.gz
+*.db
+auth.db*
+admin.key
+smtp.json
+config.json
+keystore.properties
