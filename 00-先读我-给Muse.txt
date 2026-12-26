@@ -1,0 +1,38 @@
+刷题岛 · 源码 zip（给 Muse）— 对应清单
+====================================================
+
+版本说明（重要）
+  本包为当前最新 v1.14（versionCode 105），比清单写的 v1.13（104）多两处修复：
+  ① 分析页“整体掌握”改版 + 环形正确率进度环 + 搜索时副标题收起
+  ② 发现页新增“收藏的题库”展示
+  工程不是 git 仓库，没有 v1.13 快照可回退，因此发最新代码。若必须显示 v1.13，改 app/build.gradle.kts 两行即可（但请同步告知）。
+
+清单核对
+  [x] 顶层即工程根：settings.gradle.kts / build.gradle.kts / gradle.properties / gradlew / gradlew.bat 在 zip 根
+  [x] gradle/wrapper/gradle-wrapper.jar + gradle-wrapper.properties（锁 Gradle 8.7）
+  [x] app/src 全部：main 43 个 .kt + test 1 个 .kt（合计 44）、res/、AndroidManifest.xml
+  [x] app/build.gradle.kts、根 build.gradle.kts、settings.gradle.kts、gradle.properties
+  [x] app/libs/vosk-android-0.3.47.aar + jna-5.12.1.aar（build.gradle.kts 的 files(...) 本地依赖，缺了无法构建）
+  [x] docs/：README、开发文档、版本历史、五页版型方案、完整功能方案、接手方案（另复制一份 README.md 在根）
+  [ ] 已排除：所有 .apk/.aab、app/build、build、.gradle、.idea、*.iml、.kotlin、
+      local.properties、keystore.properties、*.jks（签名私钥/密码）
+  [ ] 项目里本来就没有：proguard-rules.pro、google-services.json（未接 Firebase）
+  [!] 未含大资源：assets/novels(71MB)、textbooks(62MB)、vosk_cn(66MB)、novels_text 正文(14MB)
+      —— 二进制/PDF/语音模型，非源码；清单要求 zip 控制在 50MB 内。
+      —— 后果：可编译通过；运行时缺语音模型与书架数据（书架按计划即将整体删除）。
+  [x] zip 内 .apk 文件数：0
+
+构建方式
+  JDK 17 + Gradle 8.7（wrapper 已带）。能访问 settings.gradle.kts 内的阿里云/Google/mavenCentral 仓库即可。
+  因不含 keystore.properties，release 产物为 unsigned；debug 用自带 debug 密钥。
+  不要手工放 local.properties（本机 SDK 路径），Android Studio 打开时会自动生成。
+
+已知背景（给接手方）
+  用户已决定：删除书架及其相关代码与资源（预计 APK 从 227MB 降到 80MB 以内），新增“课程”页（B 站官方外链播放器）。
+
+包内结构（解压即项目根）
+  app/src/main/java/com/island/quiz/      界面 ui/ 与数据 data/（Models.kt / Store.kt / AnswerGrader.kt / QuestionParser.kt）
+  app/src/main/assets/questions.json + papers/*.json + novels_text/index.json（小数据样例）
+  app/libs/*.aar                          本地依赖
+  docs/*.md                               项目文档
+  assets-未打包清单.txt                    被排除的大资源明细

@@ -16,8 +16,8 @@ android {
         applicationId = "com.island.quiz"
         minSdk = 26
         targetSdk = 35
-        versionCode = 178
-        versionName = "1.85"
+        versionCode = 181
+        versionName = "1.88"
     }
 
     defaultConfig {

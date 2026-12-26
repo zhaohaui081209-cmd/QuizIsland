@@ -1,0 +1,6 @@
+# 未打包进本 zip 的 assets 资源（体积过大；如需请向项目方索取）
+
+- app/src/main/assets/novels/  10 个文件 约 70.3 MB
+- app/src/main/assets/textbooks/  20 个文件 约 61.6 MB
+- app/src/main/assets/vosk_cn/  14 个文件 约 65.1 MB
+- app/src/main/assets/novels_text/  仅含 index.json，各书正文 JSON 未打包（约 14 MB）

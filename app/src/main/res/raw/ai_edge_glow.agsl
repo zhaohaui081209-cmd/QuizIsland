@@ -1,0 +1,61 @@
+// 蓝心小V 同款「边缘流光」AGSL 着色器（Android 13 / API 33+）
+// 设计：中间完全镂空透明，只有屏幕四周的圆角矩形边框发光；
+// 幽蓝 #2673FF 与紫粉 #D926D9 沿边框流动，平滑呼吸 + 音量提亮。
+
+uniform float2 uSize;    // 画布尺寸（px）
+uniform float  uTime;    // 秒
+uniform float  uAmp;     // 麦克风音量 0..1
+uniform float  uMode;    // 0=聆听 1=思考（流光更快）
+uniform float  uGlow;    // 光晕宽度（相对屏高，如 48dp/h）
+uniform float  uRadius;  // 圆角半径（相对屏高）
+uniform float  uInset;   // 边框内缩（相对屏高）
+uniform float3 uColA;    // 幽蓝
+uniform float3 uColB;    // 紫粉
+
+// 圆角矩形符号距离场：内部 < 0，边框 = 0，外部 > 0
+float sdRoundRect(float2 p, float2 b, float r) {
+    float2 q = abs(p) - b + r;
+    return length(max(q, float2(0.0, 0.0))) + min(max(q.x, q.y), 0.0) - r;
+}
+
+half4 main(float2 fc) {
+    float2 uv = fc / uSize;
+    float aspect = uSize.x / uSize.y;
+    float2 p = (uv - 0.5) * float2(aspect, 1.0);
+
+    // 边框贴着屏幕四边（内缩 uInset），dist = 从边框向内的距离
+    float2 halfSize = float2(aspect, 1.0) * 0.5 - uInset;
+    float d = sdRoundRect(p, halfSize, uRadius);
+    float dist = max(-d, 0.0);
+
+    float t = uTime;
+    float amp = clamp(uAmp, 0.0, 1.0);
+
+    // 绕中心的角度 → 颜色沿边框连续流动（无对角线接缝）
+    float ang = atan(p.y, p.x) / 6.2831853 + 0.5;
+    float speed = mix(0.06, 0.22, clamp(uMode, 0.0, 1.0));
+    float flow = ang + t * speed;
+
+    // 幽蓝 <-> 紫粉 双色循环（两圈）
+    float m = 0.5 + 0.5 * sin(flow * 12.5664);
+    float3 col = mix(uColA, uColB, m);
+
+    // 波浪流动感：强度沿角度做正弦起伏
+    float wave = 0.85 + 0.15 * sin(ang * 12.5664 - t * 2.2);
+    // 呼吸（约 2.6s 一周期）+ 音量提亮
+    float breath = 0.72 + 0.28 * sin(t * 2.4166);
+    float energy = breath * wave * (0.80 + 0.70 * amp);
+
+    // smoothstep + pow 的柔和衰减：主光晕 + 贴边亮线，中心 x≥1 → 全透明
+    float x = clamp(dist / uGlow, 0.0, 1.0);
+    float band = pow(1.0 - x, 2.2);
+    float xl = clamp(dist / (uGlow * 0.30), 0.0, 1.0);
+    float line = pow(1.0 - xl, 1.6);
+    float intensity = (band * 0.75 + line * 0.90) * energy;
+
+    // 亮线处泛白，增强"光"的质感
+    float3 finalCol = col * 1.15 + float3(0.30, 0.30, 0.30) * line * energy;
+
+    float alpha = clamp(intensity, 0.0, 1.0);
+    return half4(finalCol * alpha, alpha);
+}
