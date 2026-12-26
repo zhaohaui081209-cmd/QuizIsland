@@ -676,6 +676,7 @@ internal fun CloudSyncCard() {
     val signedIn = com.island.quiz.CloudSync.isSignedIn()
     var showImgWeb by remember { mutableStateOf(false) }
     var showPackWeb by remember { mutableStateOf(false) }
+    var showDelBank by remember { mutableStateOf(false) }
     var packVer by remember { mutableStateOf(com.island.quiz.BankPack.localVersion(context)) }
     var packCount by remember { mutableStateOf(com.island.quiz.data.Store.localPaperFileCount()) }
 
@@ -992,6 +993,9 @@ internal fun CloudSyncCard() {
                         )
                     }
                 }
+                glassButton("删除题库", enabled = !busy && packCount > 0, tint = AccentRed) {
+                    showDelBank = true
+                }
             }
             Spacer(Modifier.height(8.dp))
             Text(
@@ -1013,6 +1017,34 @@ internal fun CloudSyncCard() {
                         appCtx = context
                     )
                 }
+            }
+            if (showDelBank) {
+                AlertDialog(
+                    onDismissRequest = { showDelBank = false },
+                    containerColor = if (Pal.dark) Color(0xFF1C222B) else Color(0xFFFFFFFF),
+                    title = { Text("删除已下载题库", color = TextPrimary, fontWeight = FontWeight.SemiBold) },
+                    text = {
+                        Text(
+                            "将删除本地全部 $packCount 套云端题库及配图缓存（手动导入的文件保留）。学习记录、收藏不会删除。删除后可重新下载。",
+                            color = TextSecondary, fontSize = 13.sp, lineHeight = 20.sp
+                        )
+                    },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            showDelBank = false
+                            val n = com.island.quiz.data.Store.deleteAllCloudPapers()
+                            // 版本记录归零后触发配图缓存清理（复用 clearImgCachesIfPackVersionChanged 的版本比对逻辑）
+                            com.island.quiz.BankPack.resetVersion(context)
+                            runCatching { com.island.quiz.ui.PackWebBridge.clearImgCachesIfPackVersionChanged(context) }
+                            packVer = 0
+                            packCount = com.island.quiz.data.Store.localPaperFileCount()
+                            AppToast.show("已删除 $n 套题库")
+                        }) { Text("删除", color = AccentRed, fontWeight = FontWeight.SemiBold) }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showDelBank = false }) { Text("取消", color = TextSecondary) }
+                    }
+                )
             }
             if (showPackWeb) {
                 androidx.compose.ui.window.Dialog(

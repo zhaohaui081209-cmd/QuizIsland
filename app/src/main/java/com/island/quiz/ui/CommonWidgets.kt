@@ -200,7 +200,7 @@ internal fun StatBars(rows: List<Triple<String, Int, Int>>) {
         // taste: colour spent on data——正确率决定颜色（≥80% 绿 / 60-80% 蓝 / <60% 红）
         val rateColor = when {
             frac >= 0.8f -> AccentGreen
-            frac < 0.6f -> Color(0xFFE06A6A)
+            frac < 0.6f -> AccentRed
             else -> AccentBlue
         }
         GlassCard(Modifier.fillMaxWidth(), corner = 20.dp, innerPadding = 16.dp) {

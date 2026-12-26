@@ -485,7 +485,7 @@ fun PracticeScreen(
                 TabIcon(
                     if (fav) "starFill" else "star",
                     active = true, size = 15.dp,
-                    tint = if (fav) Color(0xFFFCD34D) else TextSecondary
+                    tint = if (fav) AccentGold else TextSecondary
                 )
             }
             Spacer(Modifier.width(8.dp))

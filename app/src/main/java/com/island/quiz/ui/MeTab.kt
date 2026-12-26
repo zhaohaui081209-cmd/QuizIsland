@@ -808,7 +808,7 @@ internal fun AvatarEditorOverlay(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xE6060A16))
+            .background(if (Pal.dark) Color(0xE6060A16) else Color(0xE6F2F4F8))
             .onSizeChanged { container = it }
     ) {
         Box(

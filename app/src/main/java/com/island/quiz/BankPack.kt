@@ -49,6 +49,11 @@ object BankPack {
 
     fun localVersion(ctx: Context): Int = prefs(ctx).getInt(KEY_VER, 0)
 
+    /** 重置题库包版本记录（删除题库后调用，下次下载按全新导入走） */
+    fun resetVersion(ctx: Context) {
+        prefs(ctx).edit().remove(KEY_VER).apply()
+    }
+
     /** 按已配置的地址下载并落盘 */
     fun sync(
         ctx: Context,

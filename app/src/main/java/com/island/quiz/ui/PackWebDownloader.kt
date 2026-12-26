@@ -240,7 +240,7 @@ fun PackWebDownloader(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             if (PackWebBridge.phaseText.isNotBlank()) Text(
                 PackWebBridge.phaseText,
-                color = androidx.compose.ui.graphics.Color(0xFF34D399), fontSize = 14.sp)
+                color = AccentGreen, fontSize = 14.sp)
             Text("若长时间无响应，可关闭后改用「导入题库包文件」", color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f))
             loadErrMsg?.let { Text(it, color = androidx.compose.ui.graphics.Color.Red.copy(alpha = 0.9f)) }
             Spacer(Modifier.height(8.dp))

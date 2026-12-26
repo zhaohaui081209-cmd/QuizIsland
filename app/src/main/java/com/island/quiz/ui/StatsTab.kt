@@ -286,7 +286,7 @@ fun StatsTab() {
 private fun rateColor(rate: Float): Color = when {
     rate >= 0.8f -> AccentGreen
     rate >= 0.6f -> AccentBlue
-    else -> Color(0xFFE06A6A)
+    else -> AccentRed
 }
 
 /**

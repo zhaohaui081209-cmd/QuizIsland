@@ -498,4 +498,17 @@ object Store {
     /** 已下载到本地的云端题库份数（供设置页展示） */
     fun localPaperFileCount(): Int =
         cloudDir().listFiles { f -> f.isFile && f.extension == "json" }?.size ?: 0
+
+    /**
+     * 删除全部云端下载题库（filesDir/cloud_papers 全清 + 内存列表同步清），
+     * 返回删除的份数。手动导入（picker）的题库不在 cloud_ 源内，保留。
+     */
+    fun deleteAllCloudPapers(): Int = synchronized(this) {
+        val files = cloudDir().listFiles { f -> f.isFile && f.extension == "json" } ?: emptyArray()
+        files.forEach { runCatching { it.delete() } }
+        val removed = imported.count { it.source.startsWith("cloud_") }
+        imported.removeAll { it.source.startsWith("cloud_") }
+        notifyChanged()
+        removed
+    }
 }
